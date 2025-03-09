@@ -1,0 +1,6 @@
+name: Setup Docker Container
+
+on:
+  push:
+    branches: []
+

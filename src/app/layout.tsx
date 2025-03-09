@@ -4,7 +4,7 @@ const metadata: Metadata = {
     title: {
         default: "Trendy Q Marketing",
         absolute: "Trendy Q Marketing",
-        template: "$s | Trendy Q Marketing"
+        template: "%s | Trendy Q Marketing"
     },
     description: ""
 }
