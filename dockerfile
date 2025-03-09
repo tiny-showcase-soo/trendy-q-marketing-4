@@ -1,8 +1,15 @@
-FROM node:23.9.0-alpine3.20
+FROM node:23-alpine3.20
+
+ENV NODE_VERSION 23.9.0
 
 WORKDIR /src/app
 
 COPY . .
 
-EXPOSE 4152
+RUN npm i
 
+RUN npm run build
+
+EXPOSE 3000
+
+CMD ["npx", "serve@latest", "out"]
