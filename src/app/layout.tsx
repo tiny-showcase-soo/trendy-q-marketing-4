@@ -1,6 +1,6 @@
 import { Metadata } from "next"
 
-const metadata: Metadata = {
+export const metadata: Metadata = {
     title: {
         default: "Trendy Q Marketing",
         absolute: "Trendy Q Marketing",
@@ -9,9 +9,11 @@ const metadata: Metadata = {
     description: "Explore a wide range of healthcare products at TrendyQ Marketing. Enjoy free shipping within Malaysia and discover top-quality products designed to meet your healthcare needs. Join our community today!"
 }
 
-export default function Index({children}: 
+export default function Index({children, navbar, dropdown}: 
     {
-        children: React.ReactNode
+        children: React.ReactNode,
+        navbar: React.ReactNode,
+        dropdown: React.ReactNode
     }
 ){
 
@@ -19,6 +21,8 @@ export default function Index({children}:
 
         <html lang="en">
             <body>
+                {navbar}
+                {dropdown}
                 {children}
             </body>
         </html>
