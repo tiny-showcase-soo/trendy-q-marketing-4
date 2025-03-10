@@ -1,0 +1,32 @@
+@import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&display=swap');
+
+*{
+    padding: 0;
+    margin: 0;
+    outline: none;
+    border: none;
+}
+
+html, body{
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    font-family: "EB Garamond", serif;
+    width: 100vw;
+    min-height: 100vh;
+}
+
+:root{
+    --font-size: 15px;
+    --animation-duration: 0.25s;
+    --component-height: 500px;
+    --component-width: 70vw;
+}
+
+::selection{
+    background-color: rgb(25, 25, 25);
+    color: white;
+    mix-blend-mode: difference;
+}
+
