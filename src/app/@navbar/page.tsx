@@ -36,7 +36,7 @@ export default function Navbar(){
 
     useGSAP(()=>{
 
-        const DropdownToggle = document.querySelector('.Navbar > :nth-child(4)') as HTMLElement
+        const DropdownToggle: HTMLDivElement | null = document.querySelector('.Navbar > :nth-child(4)')
 
         DropdownToggle?.addEventListener('click', ()=>
             {

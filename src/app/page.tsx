@@ -16,7 +16,7 @@ gsap.registerPlugin(SplitText)
 export function Banner(){
 
     useGSAP(()=>{
-        const sentence = document.querySelector('.Banner > div > p') as HTMLParagraphElement
+        const sentence:HTMLParagraphElement | null = document.querySelector('.Banner > div > p')
         let toggleWord = 0
 
         if(sentence){
