@@ -14,7 +14,7 @@ gsap.registerPlugin(MorphSVGPlugin)
 
 export default function Navbar(){
 
-    const [pathName, setPathName] = useState('')
+    const [pathName, setPathName] = useState<string>('')
 
     useEffect(()=>{
         if(typeof window != 'undefined'){
@@ -26,11 +26,11 @@ export default function Navbar(){
 
     if (pathName == '/'){
         path = (
-            <Link href="">ABOUT US</Link>
+            <Link href="/">ABOUT US</Link>
         )
     }else if(pathName == '/about'){
         path = (
-            <Link href="">HOME</Link>
+            <Link href="/">HOME</Link>
         )
     }
 
@@ -57,7 +57,7 @@ export default function Navbar(){
                 <Image src={WordLogo} alt=""/>
             </div>
             {path}
-            <Link href="">LOGIN & SHOP</Link>
+            <Link href="https://system.trendyqmarketing.com/">LOGIN & SHOP</Link>
             <div>
                 <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="white">
                     <path id="menu" d="M120-240v-80h720v80H120Zm0-200v-80h720v80H120Zm0-200v-80h720v80H120Z"/>
