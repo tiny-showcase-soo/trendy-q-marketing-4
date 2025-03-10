@@ -14,7 +14,7 @@ gsap.registerPlugin(MorphSVGPlugin)
 
 export default function Navbar(){
 
-    const [pathName, setPathName] = useState<string>('')
+    const [pathName, setPathName] = useState('')
 
     useEffect(()=>{
         if(typeof window != 'undefined'){
@@ -22,7 +22,7 @@ export default function Navbar(){
         }
     }, [])
 
-    let path: JSX.Element | null = null
+    let path = null
 
     if (pathName == '/'){
         path = (
@@ -36,7 +36,7 @@ export default function Navbar(){
 
     useGSAP(()=>{
 
-        const DropdownToggle: HTMLDivElement | null = document.querySelector('.Navbar > :nth-child(4)')
+        const DropdownToggle = document.querySelector('.Navbar > :nth-child(4)')
 
         DropdownToggle?.addEventListener('click', ()=>
             {

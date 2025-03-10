@@ -10,13 +10,14 @@ import Image from "next/image"
 import BQueen from '../../image/BQueen.png'
 import RedPlus from '../../image/RedPlus.png'
 import Founder from '../../image/Founder.png'
+import { Context } from 'vm'
 
 gsap.registerPlugin(SplitText)
 
 export function Banner(){
 
     useGSAP(()=>{
-        const sentence:HTMLParagraphElement | null = document.querySelector('.Banner > div > p')
+        const sentence = document.querySelector('.Banner > div > p')
         let toggleWord = 0
 
         if(sentence){
