@@ -15,18 +15,120 @@ html, body{
     font-family: "EB Garamond", serif;
     width: 100vw;
     min-height: 100vh;
+    overflow-x: hidden;
 }
 
 :root{
     --font-size: 15px;
     --animation-duration: 0.25s;
     --component-height: 500px;
-    --component-width: 70vw;
+    --component-responsive-width: 70vw;
+    --object-width: 500px;
+    --margin: 15px;
+    --border-radius: 12px;
+    --top: 50px;
 }
 
 ::selection{
     background-color: rgb(25, 25, 25);
     color: white;
     mix-blend-mode: difference;
+}
+
+.Navbar{
+    position: fixed;
+    top: var(--top);
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    width: calc(var(--component-responsive-width) + var(--component-responsive-width)/10);
+    height: max-content;
+    z-index: 10;
+}
+
+.Navbar > :nth-child(1){
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+    width: calc(var(--object-width)/1.8);
+    height: calc(var(--component-height)/8);
+    margin-right: auto;
+    background-color: rgb(160, 0, 0);
+    border-radius: var(--border-radius);
+}
+
+.Navbar > a{
+    position: relative;
+    text-decoration: none;
+    font-size: var(--font-size);
+    margin: 0 var(--margin) 0 var(--margin);
+}
+
+.Navbar > a::before{
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0%;
+    height: 1px;
+    background-color: rgb(25, 25, 25);
+    transition: width var(--animation-duration) linear;
+    pointer-events: none;
+}
+
+.Navbar > a:hover::before{
+    width: 100%;
+}
+
+.Navbar > :nth-child(4){
+    display: none;
+    justify-content: center;
+    align-items: center;
+    height: calc(var(--component-height)/8);
+    aspect-ratio: 1/1;
+    background-color: rgb(25, 25, 25);
+    border-radius: var(--border-radius);
+    cursor: pointer;
+}
+
+.Navbar > div > :nth-child(1){
+    width: calc(var(--component-height)/12);
+    height: calc(var(--component-height)/12);
+    object-fit: contain;
+}
+
+.Navbar > div > :nth-child(2){
+    height: calc(var(--component-height)/12);
+    object-fit: contain;
+}
+
+.Navbar > :nth-child(4) > svg{
+    pointer-events: none;
+}
+
+.Navbar > :nth-child(4) > svg > :nth-child(2){
+    opacity: 0;
+}
+
+@media (max-width: 1290px){
+    .Navbar > a{
+        display: none;
+    }
+
+    .Navbar > :nth-child(4){
+        display: flex;
+    }
+}
+
+@media (min-width: 600px) and (max-width: 1290px){
+    .Navbar{
+        width: calc(var(--component-responsive-width) + var(--component-responsive-width)/7);
+    }
+}
+
+@media (max-width: 600px){
+    .Navbar{
+        width: calc(var(--component-responsive-width) + var(--component-responsive-width)/4.5);
+    }
 }
 

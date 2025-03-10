@@ -4,7 +4,7 @@
     display: grid;
     grid-template-columns: 55% 45%;
     align-items: center;
-    width: var(--component-width);
+    width: var(--component-responsive-width);
     height: 100vh;
 }
 
