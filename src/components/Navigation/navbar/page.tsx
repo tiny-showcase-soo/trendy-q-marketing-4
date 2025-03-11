@@ -145,7 +145,7 @@ export default function Navbar({assignRef}:
                 <Image src={Phoenix} alt=""/>
                 <Image src={WordLogo} alt=""/>
             </div>
-            {path}
+            {path && path}
             <Link href="https://system.trendyqmarketing.com/">LOGIN & SHOP</Link>
             <div ref={multiRef}>
                 <svg width="60" height="60" version="1.1" viewBox="0 0 15.875 15.875" xmlns="http://www.w3.org/2000/svg">
