@@ -35,6 +35,11 @@ html, body{
     mix-blend-mode: difference;
 }
 
+a{
+    text-decoration: none;
+    color: rgb(25, 25, 25);
+}
+
 .Navbar{
     position: fixed;
     top: var(--top);
@@ -59,7 +64,6 @@ html, body{
 
 .Navbar > a{
     position: relative;
-    text-decoration: none;
     font-size: var(--font-size);
     margin: 0 var(--margin) 0 var(--margin);
 }
@@ -81,6 +85,7 @@ html, body{
 }
 
 .Navbar > :nth-child(4){
+    position: relative;
     display: none;
     justify-content: center;
     align-items: center;
@@ -91,13 +96,15 @@ html, body{
     cursor: pointer;
 }
 
-.Navbar > div > :nth-child(1){
+.Navbar > :nth-child(1) > :nth-child(1){
     width: calc(var(--component-height)/12);
     height: calc(var(--component-height)/12);
     object-fit: contain;
 }
 
-.Navbar > div > :nth-child(2){
+.Navbar > :nth-child(1) > :nth-child(2){
+    position: relative;
+    top: 3px;
     height: calc(var(--component-height)/12);
     object-fit: contain;
 }
@@ -106,8 +113,58 @@ html, body{
     pointer-events: none;
 }
 
-.Navbar > :nth-child(4) > svg > :nth-child(2){
-    opacity: 0;
+.Dropdown{
+    position: fixed;
+    top: 0;
+    left: 0;
+    display: none;
+    justify-content: center;
+    align-items: flex-start;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgb(25, 25, 25);
+    z-index: 9;
+}
+
+.Dropdown > div{
+    position: absolute;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: calc(var(--object-width)/2);
+    height: max-content;
+    border-radius: var(--border-radius);
+    background-color: white;
+}
+
+.Dropdown > div > nav{
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start;
+    margin: calc(var(--margin)*2);
+    width: 100%;
+    height: max-content;
+}
+
+.Dropdown > div > nav > a{
+    position: relative;
+    margin: var(--margin) 0 var(--margin) 0;
+}
+
+.Dropdown > div > nav > a::before{
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    background-color: rgb(25, 25, 25);
+    width: 0%;
+    height: 1px;
+    transition: width var(--animation-duration) linear;
+}
+
+.Dropdown > div > nav > a:hover::before{
+    width: 100%;
 }
 
 @media (max-width: 1290px){
@@ -117,6 +174,14 @@ html, body{
 
     .Navbar > :nth-child(4){
         display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .Dropdown{
+        display: flex;
+        pointer-events: none;
+        opacity: 0;
     }
 }
 
