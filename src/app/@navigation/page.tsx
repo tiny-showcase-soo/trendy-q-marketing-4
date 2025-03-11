@@ -1,5 +1,7 @@
 "use client"
 
+import '../index.css'
+
 import Navbar from "../../components/Navigation/navbar/page"
 import Dropdown from "../../components/Navigation/dropdown/page"
 

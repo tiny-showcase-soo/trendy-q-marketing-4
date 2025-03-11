@@ -117,7 +117,7 @@ export default function Dropdown({menuElement}:
                 <nav>
                     {
                         path == "/" && (
-                            <Link href = "/">ABOUT US</Link>
+                            <Link href = "/about">ABOUT US</Link>
                         )
                     }
                     {

@@ -32,7 +32,7 @@ export default function Navbar({assignRef}:
 
     if (pathName == '/'){
         path = (
-            <Link href="/">ABOUT US</Link>
+            <Link href="/about">ABOUT US</Link>
         )
     }else if(pathName == '/about'){
         path = (
