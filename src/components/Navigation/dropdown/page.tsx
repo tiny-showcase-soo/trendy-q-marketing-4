@@ -3,7 +3,7 @@
 import '../../../app/index.css'
 
 import Link from "next/link"
-import { useEffect, useState, useRef } from "react"
+import { useEffect, useState, useRef, ReactElement } from "react"
 import gsap from "gsap"
 import { useGSAP } from "@gsap/react"
 
@@ -13,14 +13,27 @@ export default function Dropdown({menuElement}:
     }
 ){
 
-    const [path, setPath] = useState<string>('')
+    const [pathName, setPathName] = useState<string>('')
+    const [destinedPath, setDestinedPath] = useState<ReactElement>()
     const dropdown = useRef<HTMLDivElement|null>(null)
     const dropdownParent = useRef<HTMLDivElement>(null)
 
     useEffect(()=>{
 
         if(typeof window != "undefined"){
-            setPath(window.location.pathname)
+            setPathName(window.location.pathname)
+        }
+
+        if(pathName === '/'){
+            const path = (
+                <Link href="/about">ABOUT US</Link>
+            )
+            setDestinedPath(path)
+        }else if(pathName === '/about'){
+            const path = (
+                <Link href="/">HOME</Link>
+            )
+            setDestinedPath(path)
         }
 
     }, [])
@@ -115,16 +128,7 @@ export default function Dropdown({menuElement}:
         <div className="Dropdown" ref={dropdownParent}>
             <div ref={dropdown}>
                 <nav>
-                    {
-                        path == "/" && (
-                            <Link href = "/about">ABOUT US</Link>
-                        )
-                    }
-                    {
-                        path == "/about" && (
-                            <Link href = "/">HOME</Link>
-                        )
-                    }
+                    {destinedPath}
                     <Link href="">LOGIN & SHOP</Link>
                 </nav>
             </div>

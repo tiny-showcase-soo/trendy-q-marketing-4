@@ -4,7 +4,7 @@ import '../../../app/index.css'
 
 import Image from "next/image"
 import Link from "next/link"
-import { useState, useEffect, useRef } from "react"
+import { useState, useEffect, useRef, ReactElement } from "react"
 import gsap from "gsap"
 import { useGSAP } from "@gsap/react"
 import { MorphSVGPlugin } from "gsap/all"
@@ -21,6 +21,7 @@ export default function Navbar({assignRef}:
 ){
 
     const [pathName, setPathName] = useState('')
+    const [destinedPath, setDestinedPath] = useState<ReactElement>()
 
     useEffect(()=>{
         if(typeof window !== 'undefined'){
@@ -28,16 +29,16 @@ export default function Navbar({assignRef}:
         }
     }, [])
 
-    let path = null
-
     if (pathName === '/'){
-        path = (
+        const path = (
             <Link href="/about">ABOUT US</Link>
         )
+        setDestinedPath(path)
     }else if(pathName === '/about'){
-        path = (
+        const path = (
             <Link href="/">HOME</Link>
         )
+        setDestinedPath(path)
     }
 
     const menu = useRef<HTMLDivElement>(null)
@@ -147,7 +148,7 @@ export default function Navbar({assignRef}:
                 <Image src={Phoenix} alt=""/>
                 <Image src={WordLogo} alt=""/>
             </div>
-            {path !== null? path: (<p>nope</p>)}
+            {destinedPath}
             <Link href="https://system.trendyqmarketing.com/">LOGIN & SHOP</Link>
             <div ref={multiRef}>
                 <svg width="60" height="60" version="1.1" viewBox="0 0 15.875 15.875" xmlns="http://www.w3.org/2000/svg">
