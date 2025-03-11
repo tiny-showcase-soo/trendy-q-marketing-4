@@ -14,7 +14,7 @@ import Founder from '../../../image/Founder.png'
 
 gsap.registerPlugin(SplitText)
 
-export function Banner(){
+export default function Banner(){
 
     const sentence = useRef<HTMLParagraphElement | null>(null)
 

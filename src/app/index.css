@@ -189,12 +189,14 @@ a{
 
 @media (min-width: 600px) and (max-width: 1290px){
     .Navbar{
+        top: calc(var(--top)/1.5);
         width: calc(var(--component-responsive-width) + var(--component-responsive-width)/7);
     }
 }
 
 @media (max-width: 600px){
     .Navbar{
+        top: calc(var(--top)/2);
         width: calc(var(--component-responsive-width) + var(--component-responsive-width)/4.5);
     }
 

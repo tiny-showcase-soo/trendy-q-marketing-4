@@ -1,6 +1,8 @@
 "use client"
 
-import { Banner } from "../components/Home/Banner"
+import Banner from "@/components/Home/Banner"
+import Quote from "@/components/Home/Quote"
+import Product from "@/components/Home/Product"
 
 export default function Index(){
 
@@ -8,6 +10,8 @@ export default function Index(){
 
         <>
             <Banner/>
+            <Quote/>
+            <Product/>
         </>
 
     )

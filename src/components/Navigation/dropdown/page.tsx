@@ -44,7 +44,7 @@ export default function Dropdown({menuElement, path}:
             const menuAttr = menu.getBoundingClientRect() as DOMRect
             const dropdownAttr = dropdown.current?.getBoundingClientRect() as DOMRect
 
-            const top = menuAttr?.bottom + 50
+            const top = menuAttr?.bottom + menuAttr?.top
             const left = menuAttr?.left - dropdownAttr?.width + menuAttr?.width
             const right = window.innerWidth - menuAttr?.left + menuAttr.width
 
