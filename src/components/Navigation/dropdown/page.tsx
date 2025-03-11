@@ -1,5 +1,7 @@
 "use client"
 
+import '../../../app/index.css'
+
 import Link from "next/link"
 import { useEffect, useState, useRef } from "react"
 import gsap from "gsap"
