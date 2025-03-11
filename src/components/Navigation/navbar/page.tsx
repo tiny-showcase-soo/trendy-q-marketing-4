@@ -23,18 +23,18 @@ export default function Navbar({assignRef}:
     const [pathName, setPathName] = useState('')
 
     useEffect(()=>{
-        if(typeof window != 'undefined'){
+        if(typeof window !== 'undefined'){
             setPathName(window.location.pathname)
         }
     }, [])
 
     let path = null
 
-    if (pathName == '/'){
+    if (pathName === '/'){
         path = (
             <Link href="/about">ABOUT US</Link>
         )
-    }else if(pathName == '/about'){
+    }else if(pathName === '/about'){
         path = (
             <Link href="/">HOME</Link>
         )
@@ -147,7 +147,7 @@ export default function Navbar({assignRef}:
                 <Image src={Phoenix} alt=""/>
                 <Image src={WordLogo} alt=""/>
             </div>
-            {path && path}
+            {path !== null? path: (<p>nope</p>)}
             <Link href="https://system.trendyqmarketing.com/">LOGIN & SHOP</Link>
             <div ref={multiRef}>
                 <svg width="60" height="60" version="1.1" viewBox="0 0 15.875 15.875" xmlns="http://www.w3.org/2000/svg">
