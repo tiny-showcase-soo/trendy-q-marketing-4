@@ -6,21 +6,29 @@ import Navbar from "../../components/Navigation/navbar/page"
 import Dropdown from "../../components/Navigation/dropdown/page"
 
 import { useRef } from "react"
+import { usePathname } from 'next/navigation'
 
 export default function Navigation(){
 
-    const menuElement = useRef<HTMLElement|null>(null)
+    const path: string = usePathname()
 
-    const collectRef = (element: HTMLElement | null) => {
+    console.log(typeof path)
 
+    const functionP = (element: HTMLDivElement|null) => {
         menuElement.current = element
-
     }
+
+    // const [functionP, setFunctionP] = useState<((element: HTMLDivElement | null)=>void)>(()=>
+    //     (element: HTMLDivElement | null)=>{
+    //         menuElement.current = element
+    //     }
+    // )
+    const menuElement = useRef<HTMLDivElement|null>(null)
 
     return(
         <>
-            <Navbar assignRef={collectRef}/>
-            <Dropdown menuElement={menuElement}/>
+            <Navbar assignFunctionP={functionP} path={path}/>
+            <Dropdown menuElement={menuElement} path={path}/>
         </>
     )
 

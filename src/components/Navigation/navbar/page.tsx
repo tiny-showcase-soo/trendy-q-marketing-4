@@ -14,38 +14,36 @@ import WordLogo from '../../../../svg/WordLogo.svg'
 
 gsap.registerPlugin(MorphSVGPlugin)
 
-export default function Navbar({assignRef}:
+export default function Navbar({assignFunctionP, path}:
     {
-        assignRef: (element: HTMLElement | null) => void
+        assignFunctionP: (element: HTMLDivElement | null) => void
+        path: string
     }
 ){
 
-    const [pathName, setPathName] = useState('')
-    const [destinedPath, setDestinedPath] = useState<ReactElement>()
-
+    const [currentPath, setCurrentPath] = useState<ReactElement>()
+    
     useEffect(()=>{
-        if(typeof window !== 'undefined'){
-            setPathName(window.location.pathname)
+
+        if(path === '/'){
+            const loadPath = (
+                <Link href="/about">ABOUT US</Link>
+            )
+            setCurrentPath(loadPath)
+        }else if(path === '/about'){
+            const loadPath = (
+                <Link href="/">HOME</Link>
+            )
+            setCurrentPath(loadPath)
         }
-    }, [])
 
-    if (pathName === '/'){
-        const path = (
-            <Link href="/about">ABOUT US</Link>
-        )
-        setDestinedPath(path)
-    }else if(pathName === '/about'){
-        const path = (
-            <Link href="/">HOME</Link>
-        )
-        setDestinedPath(path)
-    }
+    }, [path])
 
-    const menu = useRef<HTMLDivElement>(null)
-    const group = useRef<SVGGElement>(null)
-    const path1 = useRef<SVGPathElement>(null)
-    const path2 = useRef<SVGPathElement>(null)
-    const path3 = useRef<SVGPathElement>(null)
+    const menu = useRef<HTMLDivElement | null>(null)
+    const group = useRef<SVGGElement | null>(null)
+    const path1 = useRef<SVGPathElement | null>(null)
+    const path2 = useRef<SVGPathElement | null>(null)
+    const path3 = useRef<SVGPathElement | null>(null)
 
     useGSAP(()=>{
 
@@ -137,7 +135,7 @@ export default function Navbar({assignRef}:
     })
 
     const multiRef = (element: HTMLDivElement|null) => {
-        assignRef(element)
+        assignFunctionP(element)
         menu.current = element
     }
 
@@ -148,7 +146,7 @@ export default function Navbar({assignRef}:
                 <Image src={Phoenix} alt=""/>
                 <Image src={WordLogo} alt=""/>
             </div>
-            {destinedPath}
+            {currentPath}
             <Link href="https://system.trendyqmarketing.com/">LOGIN & SHOP</Link>
             <div ref={multiRef}>
                 <svg width="60" height="60" version="1.1" viewBox="0 0 15.875 15.875" xmlns="http://www.w3.org/2000/svg">

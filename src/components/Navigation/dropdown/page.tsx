@@ -7,36 +7,32 @@ import { useEffect, useState, useRef, ReactElement } from "react"
 import gsap from "gsap"
 import { useGSAP } from "@gsap/react"
 
-export default function Dropdown({menuElement}:
+export default function Dropdown({menuElement, path}:
     {
         menuElement: React.RefObject<HTMLElement | null>
+        path: string
     }
 ){
 
-    const [pathName, setPathName] = useState<string>('')
-    const [destinedPath, setDestinedPath] = useState<ReactElement>()
+    const [currentPath, setCurrentPath] = useState<ReactElement>()
     const dropdown = useRef<HTMLDivElement|null>(null)
     const dropdownParent = useRef<HTMLDivElement>(null)
 
     useEffect(()=>{
 
-        if(typeof window != "undefined"){
-            setPathName(window.location.pathname)
-        }
-
-        if(pathName === '/'){
-            const path = (
+        if(path === '/'){
+            const loadPath = (
                 <Link href="/about">ABOUT US</Link>
             )
-            setDestinedPath(path)
-        }else if(pathName === '/about'){
-            const path = (
+            setCurrentPath(loadPath)
+        }else if(path === '/about'){
+            const loadPath = (
                 <Link href="/">HOME</Link>
             )
-            setDestinedPath(path)
+            setCurrentPath(loadPath)
         }
 
-    }, [])
+    }, [path])
 
     useGSAP(()=>{
 
@@ -128,7 +124,7 @@ export default function Dropdown({menuElement}:
         <div className="Dropdown" ref={dropdownParent}>
             <div ref={dropdown}>
                 <nav>
-                    {destinedPath}
+                    {currentPath}
                     <Link href="">LOGIN & SHOP</Link>
                 </nav>
             </div>
