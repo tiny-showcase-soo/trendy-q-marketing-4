@@ -37,8 +37,6 @@ export default function Dropdown({menuElement}:
             const left = menuAttr?.left - dropdownAttr?.width + menuAttr?.width
             const right = window.innerWidth - menuAttr?.left + menuAttr.width
 
-            console.log(right)
-
             if(!toggle){
 
                 gsap.to(dropdownParent.current, {

@@ -2,6 +2,7 @@
 
 import './style.css'
 
+import { useRef } from 'react'
 import gsap from 'gsap'
 import { useGSAP } from '@gsap/react'
 import { SplitText } from 'gsap/SplitText'
@@ -15,17 +16,21 @@ gsap.registerPlugin(SplitText)
 
 export function Banner(){
 
+    const sentence = useRef<HTMLParagraphElement | null>(null)
+
     useGSAP(()=>{
-        const sentence = document.querySelector('.Banner > div > p')
+
         let toggleWord = 0
 
-        if(sentence){
+        if(sentence.current){
 
-            const split_sentence = new SplitText(sentence, {type: 'words'})
+            const fontSize_sentence = parseFloat(getComputedStyle(sentence.current).fontSize)
+
+            const split_sentence = new SplitText(sentence.current, {type: 'words'})
 
             gsap.set(split_sentence.words[split_sentence.words.length-1],
                 {
-                    width: 90
+                    width: fontSize_sentence*3
                 }
             )
 
@@ -84,7 +89,7 @@ export function Banner(){
                     <Image src={BQueen} alt="BQueen"/>
                     <Image src={RedPlus} alt="RedPlus"/>
                 </div>
-                <p>Empowering Your Health</p>
+                <p ref={sentence}>Empowering Your Health</p>
             </div>
             <Image src={Founder} alt="Founder"/>
         </div>
