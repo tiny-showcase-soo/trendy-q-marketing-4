@@ -91,6 +91,7 @@ export default function Navbar({assignRef}:
                     })
     
                     toggle = 1
+
                 }else if(toggle === 1){
                     gsap.to(menu.current, {
                         duration: 0.25,
@@ -124,6 +125,7 @@ export default function Navbar({assignRef}:
                     })
     
                     toggle = 0
+                    
                 }
             })
 

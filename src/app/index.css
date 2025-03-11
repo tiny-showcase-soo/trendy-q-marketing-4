@@ -111,6 +111,8 @@ a{
 
 .Navbar > :nth-child(4) > svg{
     pointer-events: none;
+    width: 60px;
+    height: 60px;
 }
 
 .Dropdown{
@@ -194,6 +196,26 @@ a{
 @media (max-width: 600px){
     .Navbar{
         width: calc(var(--component-responsive-width) + var(--component-responsive-width)/4.5);
+    }
+
+    .Navbar > :nth-child(1){
+        width: calc(var(--object-width)/2.25);
+        height: calc(var(--component-height)/10);
+    }
+
+    .Navbar > :nth-child(4){
+        height: calc(var(--component-height)/10);
+        width: calc(var(--component-height)/10);
+    }
+
+    .Navbar > :nth-child(1) > :nth-child(1){
+        width: calc(var(--component-height)/15);
+        height: calc(var(--component-height)/15);
+    }
+
+    .Navbar > :nth-child(1) > :nth-child(2){
+        height: calc(var(--component-height)/15);
+        width: 150px;
     }
 }
 
