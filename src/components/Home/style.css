@@ -221,4 +221,17 @@
         justify-content: space-evenly;
         height: 300vh;
     }
+
+    .Contact > :nth-child(1):hover{
+        box-shadow: none;
+    }
+    
+    .Contact > :nth-child(2):hover{
+        box-shadow: none;
+    }
+    
+    .Contact > :nth-child(3):hover{
+        box-shadow: none;
+    }
+
 }
