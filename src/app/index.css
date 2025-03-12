@@ -169,6 +169,89 @@ a{
     width: 100%;
 }
 
+.Footer{
+    position: relative;
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgb(25, 25, 25);
+    z-index: 1;
+}
+
+.Footer > :nth-child(1){
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.Footer > :nth-child(2){
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+    align-items: center;
+    width: calc(var(--object-width)/1.5);
+    height: var(--component-height);
+    background-color: white;
+    border-radius: var(--border-radius);
+}
+
+.Footer > :nth-child(1) > :is(img, p){
+    margin: var(--margin);
+}
+
+.Footer > :nth-child(1) > :nth-child(1){
+    width: calc(var(--object-width)/2);
+    height: calc(var(--component-height)/2);
+    object-fit: contain;
+}
+
+.Footer > :nth-child(1) > :nth-child(2){
+    width: var(--object-width);
+    height: max-content;
+    object-fit: contain;
+}
+
+.Footer > :nth-child(1) > :nth-child(3){
+    color: white;
+    font-size: var(--font-size);
+}
+
+.Footer > :nth-child(2) > :is(a, p){
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    width: 70%;
+    margin: var(--margin);
+}
+
+.Footer > :nth-child(2) > p{
+    font-size: calc(var(--font-size)*2);
+}
+
+.Footer > :nth-child(2) > a{
+    position: relative;
+    text-decoration: none;
+    color: rgb(25, 25, 25);
+}
+
+.Footer > :nth-child(2) > a::before{
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    background-color: rgb(25, 25, 25);
+    width: 0%;
+    height: 1px;
+    transition: width var(--animation-duration) linear;
+}
+
+.Footer > :nth-child(2) > a:hover::before{
+    width: 100%;
+}
+
 @media (max-width: 1290px){
     .Navbar > a{
         display: none;
@@ -191,6 +274,18 @@ a{
     .Navbar{
         top: calc(var(--top)/1.5);
         width: calc(var(--component-responsive-width) + var(--component-responsive-width)/7);
+    }
+
+    .Footer > :nth-child(1) > :nth-child(1){
+        width: calc(var(--object-width)/4);
+        height: calc(var(--component-height)/4);
+        object-fit: contain;
+    }
+    
+    .Footer > :nth-child(1) > :nth-child(2){
+        width: calc(var(--object-width)/2);
+        height: max-content;
+        object-fit: contain;
     }
 }
 
@@ -218,6 +313,10 @@ a{
     .Navbar > :nth-child(1) > :nth-child(2){
         height: calc(var(--component-height)/15);
         width: 150px;
+    }
+
+    .Footer > :nth-child(1){
+        display: none;
     }
 }
 

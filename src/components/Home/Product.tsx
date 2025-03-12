@@ -46,8 +46,22 @@ export default function Product(){
                     pin: true,
                     pinSpacing: false,
                     start: `top top`,
-                    end: `bottom top`,
-                    toggleActions: 'play none none reverse'
+                    end: `bottom-=1 top`,
+                    toggleActions: 'play none none reverse',
+                    onLeave: ()=>{
+                        gsap.to(ProductParent.current, {
+                            duration: 0.25,
+                            x: `-100vw`,
+                            ease: 'none'
+                        })
+                    },
+                    onEnterBack: ()=>{
+                        gsap.to(ProductParent.current, {
+                            duration: 0.25,
+                            x: 0,
+                            ease: 'none'
+                        })
+                    }
                 }
             })
 

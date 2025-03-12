@@ -11,10 +11,11 @@ export const metadata: Metadata = {
     description: "Explore a wide range of healthcare products at TrendyQ Marketing. Enjoy free shipping within Malaysia and discover top-quality products designed to meet your healthcare needs. Join our community today!"
 }
 
-export default function Index({children, navigation}: 
+export default function Index({children, navigation, footer}: 
     {
+        navigation: React.ReactNode,
         children: React.ReactNode,
-        navigation: React.ReactNode
+        footer: React.ReactNode
     }
 ){
 
@@ -24,6 +25,7 @@ export default function Index({children, navigation}:
             <body>
                 {navigation}
                 {children}
+                {footer}
             </body>
         </html>
 
