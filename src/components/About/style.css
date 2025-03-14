@@ -1,0 +1,70 @@
+
+.Mission{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 100vw;
+    height: 100vh;
+}
+
+.Mission > h1{
+    font-size: calc(var(--font-size)*2);
+}
+
+.Mission > p{
+    font-size: var(--font-size);
+    text-align: center;
+    width: var(--component-responsive-width);
+}
+
+.Vision{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 100vw;
+    height: 100vh;
+}
+
+.Vision > h2{
+    font-size: calc(var(--font-size)*2);
+}
+
+.Vision > p{
+    font-size: var(--font-size);
+    text-align: center;
+    width: var(--component-responsive-width);
+}
+
+.Value{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 100vw;
+    height: 100vh;
+}
+
+.Value > h3{
+    font-size: calc(var(--font-size)*2);
+}
+
+.Value > p{
+    font-size: var(--font-size);
+    text-align: center;
+    width: var(--component-responsive-width);
+}
+
+.Phoenix{
+    position: fixed;
+    top: 0;
+    left: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100vw;
+    height: 100vh;
+    z-index: -1;
+    opacity: 0.6;
+}

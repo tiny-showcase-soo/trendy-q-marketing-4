@@ -1,5 +1,7 @@
 "use client"
 
+import '@/components/Home/style.css'
+
 import Image from "next/image"
 import { useEffect, useState, useRef } from "react"
 import gsap from "gsap"

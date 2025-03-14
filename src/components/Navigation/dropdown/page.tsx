@@ -4,16 +4,17 @@ import '../../../app/index.css'
 
 import Link from "next/link"
 import { useEffect, useState, useRef, ReactElement } from "react"
+import { usePathname } from 'next/navigation'
 import gsap from "gsap"
 import { useGSAP } from "@gsap/react"
 
-export default function Dropdown({menuElement, path}:
+export default function Dropdown({menuElement}:
     {
         menuElement: React.RefObject<HTMLElement | null>
-        path: string
     }
 ){
 
+    const path = usePathname()
     const [currentPath, setCurrentPath] = useState<ReactElement>()
     const dropdown = useRef<HTMLDivElement|null>(null)
     const dropdownParent = useRef<HTMLDivElement>(null)
@@ -125,7 +126,7 @@ export default function Dropdown({menuElement, path}:
             <div ref={dropdown}>
                 <nav>
                     {currentPath}
-                    <Link href="">LOGIN & SHOP</Link>
+                    <Link href="https://system.trendyqmarketing.com/">LOGIN & SHOP</Link>
                 </nav>
             </div>
         </div>

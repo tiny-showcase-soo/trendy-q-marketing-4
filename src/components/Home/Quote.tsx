@@ -1,5 +1,7 @@
 "use client"
 
+import '@/components/Home/style.css'
+
 import gsap from "gsap"
 import { useGSAP } from "@gsap/react"
 import { ScrollTrigger } from "gsap/ScrollTrigger"

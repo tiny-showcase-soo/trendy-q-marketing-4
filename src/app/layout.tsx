@@ -13,8 +13,8 @@ export const metadata: Metadata = {
 
 export default function Index({children, navigation, footer}: 
     {
-        navigation: React.ReactNode,
         children: React.ReactNode,
+        navigation: React.ReactNode,
         footer: React.ReactNode
     }
 ){

@@ -2,21 +2,23 @@
 
 import './style.css'
 
+import Image from "next/image" 
 import { useRef } from 'react'
 import gsap from 'gsap'
 import { useGSAP } from '@gsap/react'
 import { SplitText } from 'gsap/SplitText'
-import Image from "next/image" 
+import { ScrollSmoother } from 'gsap/ScrollSmoother'
 
 import BQueen from '../../../image/BQueen.png'
 import RedPlus from '../../../image/RedPlus.png'
 import Founder from '../../../image/Founder.png'
 
-gsap.registerPlugin(SplitText)
+gsap.registerPlugin(SplitText, ScrollSmoother)
 
 export default function Banner(){
 
-    const sentence = useRef<HTMLParagraphElement | null>(null)
+    const sentence = useRef<HTMLParagraphElement|null>(null)
+    const BannerParent = useRef<HTMLDivElement|null>(null)
 
     useGSAP(()=>{
 
@@ -83,7 +85,7 @@ export default function Banner(){
 
     return(
 
-        <div className="Banner">
+        <div ref={BannerParent} className="Banner">
             <div>
                 <div>
                     <Image src={BQueen} alt="BQueen"/>

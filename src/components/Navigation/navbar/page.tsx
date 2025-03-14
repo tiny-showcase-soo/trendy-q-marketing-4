@@ -1,28 +1,29 @@
 "use client"
 
-import '../../../app/index.css'
+import '@/app/index.css'
 
 import Image from "next/image"
 import Link from "next/link"
-import { useState, useEffect, useRef, ReactElement } from "react"
+import { useRef, useState, useEffect, ReactElement } from "react"
+import { usePathname } from 'next/navigation'
 import gsap from "gsap"
 import { useGSAP } from "@gsap/react"
-import { MorphSVGPlugin } from "gsap/all"
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
 import Phoenix from '../../../../svg/Phoenix_Silver.svg'
 import WordLogo from '../../../../svg/WordLogo.svg'
 
-gsap.registerPlugin(MorphSVGPlugin)
+gsap.registerPlugin(ScrollTrigger)
 
-export default function Navbar({assignFunctionP, path}:
+export default function Navbar({assignFunctionP}:
     {
         assignFunctionP: (element: HTMLDivElement | null) => void
-        path: string
     }
 ){
 
+    const path = usePathname()
     const [currentPath, setCurrentPath] = useState<ReactElement>()
-    
+
     useEffect(()=>{
 
         if(path === '/'){
@@ -38,6 +39,7 @@ export default function Navbar({assignFunctionP, path}:
         }
 
     }, [path])
+
 
     const menu = useRef<HTMLDivElement | null>(null)
     const group = useRef<SVGGElement | null>(null)
@@ -57,6 +59,7 @@ export default function Navbar({assignFunctionP, path}:
             let toggle = 0
     
             menu.current?.addEventListener('click', ()=>{
+
                 if(toggle === 0){
                     gsap.to(menu.current, {
                         duration: 0.25,
@@ -134,6 +137,31 @@ export default function Navbar({assignFunctionP, path}:
 
     })
 
+    const NavbarParent = useRef<HTMLDivElement|null>(null)
+
+    useGSAP(()=>{
+
+        const laptopAndTabletWidth = window?.matchMedia('(min-width: 600px)')
+        const NavbarBottom = NavbarParent.current?.getBoundingClientRect().bottom
+        
+        if(NavbarParent.current && NavbarBottom && laptopAndTabletWidth.matches && document.readyState == 'complete'){
+
+            gsap.to(NavbarParent.current, {
+
+                duration: 0.25,
+                y: `-${NavbarBottom}px`,
+                scrollTrigger: {
+                    trigger: NavbarParent.current,
+                    start: `top+=${window?.innerHeight*4 - 100} top`,
+                    toggleActions: 'play none none reverse'
+                }
+
+            })
+
+        }
+
+    })
+
     const multiRef = (element: HTMLDivElement|null) => {
         assignFunctionP(element)
         menu.current = element
@@ -141,10 +169,10 @@ export default function Navbar({assignFunctionP, path}:
 
     return(
 
-        <nav className="Navbar">
+        <nav ref={NavbarParent} className="Navbar">
             <div>
-                <Image src={Phoenix} alt=""/>
-                <Image src={WordLogo} alt=""/>
+                <Image src={Phoenix} alt="Logo"/>
+                <Image src={WordLogo} alt="Logo"/>
             </div>
             {currentPath}
             <Link href="https://system.trendyqmarketing.com/">LOGIN & SHOP</Link>

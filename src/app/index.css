@@ -14,7 +14,7 @@ html, body{
     align-items: center;
     font-family: "EB Garamond", serif;
     width: 100vw;
-    min-height: 100vh;
+    height: max-content;
     overflow-x: hidden;
 }
 

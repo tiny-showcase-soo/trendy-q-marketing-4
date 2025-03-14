@@ -6,13 +6,8 @@ import Navbar from "../../components/Navigation/navbar/page"
 import Dropdown from "../../components/Navigation/dropdown/page"
 
 import { useRef } from "react"
-import { usePathname } from 'next/navigation'
 
 export default function Navigation(){
-
-    const path: string = usePathname()
-
-    console.log(typeof path)
 
     const functionP = (element: HTMLDivElement|null) => {
         menuElement.current = element
@@ -27,8 +22,8 @@ export default function Navigation(){
 
     return(
         <>
-            <Navbar assignFunctionP={functionP} path={path}/>
-            <Dropdown menuElement={menuElement} path={path}/>
+            <Navbar assignFunctionP={functionP}/>
+            <Dropdown menuElement={menuElement}/>
         </>
     )
 
