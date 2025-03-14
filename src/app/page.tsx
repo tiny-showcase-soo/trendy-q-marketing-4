@@ -14,7 +14,8 @@ export default function Index(){
     useEffect(()=>{
         
         const lenis = new Lenis({
-            wheelMultiplier: 0.5
+            wheelMultiplier: 0.3,
+            touchMultiplier: 0.3,
         })
 
         function raf(time: DOMHighResTimeStamp) {
