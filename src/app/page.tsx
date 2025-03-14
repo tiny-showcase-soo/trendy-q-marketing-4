@@ -16,6 +16,7 @@ export default function Index(){
         const lenis = new Lenis({
             wheelMultiplier: 0.3,
             touchMultiplier: 0.3,
+            touchInertiaMultiplier: 5
         })
 
         function raf(time: DOMHighResTimeStamp) {
