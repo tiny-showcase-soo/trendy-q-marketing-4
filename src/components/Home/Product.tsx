@@ -74,8 +74,6 @@ export default function Product(){
 
         if(document.readyState == 'complete' && laptopWidth?.matches && ProductParent.current && arrayProduct[0].current && arrayProduct[1].current){
 
-            console.log('running')
-
             gsap.fromTo(arrayProduct[0].current, {
                 opacity: 0,
                 y: 50
