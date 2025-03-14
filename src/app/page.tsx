@@ -15,7 +15,7 @@ export default function Index(){
         
         const lenis = new Lenis({
             wheelMultiplier: 0.3,
-            touchMultiplier: 0.3,
+            touchMultiplier: 0.05,
             touchInertiaMultiplier: 5
         })
 
