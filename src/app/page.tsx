@@ -28,6 +28,10 @@ export default function Index(){
 
           lenis.start()
 
+        return () => {
+            lenis.stop()
+        }
+
     }, [])
 
     return(

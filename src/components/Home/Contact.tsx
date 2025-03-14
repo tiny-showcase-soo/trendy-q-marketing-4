@@ -153,7 +153,7 @@ export default function Contact(){
             }
 
             gsap.to(ContactParent.current, {
-                duration: 0.25,
+                duration: 0.5,
                 x: `-100vw`,
                 ease: 'none',
                 scrollTrigger: {

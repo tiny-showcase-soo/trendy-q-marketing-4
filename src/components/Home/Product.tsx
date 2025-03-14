@@ -52,14 +52,14 @@ export default function Product(){
                     toggleActions: 'play none none reverse',
                     onLeave: ()=>{
                         gsap.to(ProductParent.current, {
-                            duration: 0.25,
+                            duration: 0.5,
                             x: `-100vw`,
                             ease: 'none'
                         })
                     },
                     onEnterBack: ()=>{
                         gsap.to(ProductParent.current, {
-                            duration: 0.25,
+                            duration: 0.5,
                             x: 0,
                             ease: 'none'
                         })
